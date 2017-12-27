@@ -1,22 +1,44 @@
 # File System
 
 ## Admin File System
-asdf
-<Warning>
-*bar*
-</Warning>
+
+
+### Admin
+
+#### Tools
+
+With a github repo in https://github.com/uibcdf/Ixtlilton
+
+```
+/root/Admin/Tools
+```
+
+#### Hardware
+
+Not in the github repo. Probably this repo should be in Admin excluding unnecesary files
+
+```
+/root/Admin/Hardware
+```
+
+##### Benchmarks
+
+To be written
+
+###### Tools
+
+To be written
+
+###### Results
+
+To be written
 
 <aside class="notice">
-You must replace `meowmeowmeow` with your personal API key.
+
+TODO: this way to write color boxes does not work.
+
 </aside>
 
-<aside class="warning">
-You must replace `meowmeowmeow` with your personal API key.
-</aside>
-
-<aside class="success">
-You must replace `meowmeowmeow` with your personal API key.
-</aside>
 
 ## Users File System
 
