@@ -1,70 +1,39 @@
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
-**Table of Contents**
-
-- [File System](#file-system)
-    - [Admin File System](#admin-file-system)
-    - [Users File System](#users-file-system)
-        - [-](#-)
-        - [Scratch](#scratch)
-        - [Work](#work)
-    - [Shared File System](#shared-file-system)
-        - [-](#--1)
-        - [Archive](#archive)
-        - [Backups](#backups)
-- [Volumes](#volumes)
-    - [Master Node](#master-node)
-        - [Root and Home Volume](#root-and-home-volume)
-            - [Root / Partition](#root--partition)
-            - [Home Partition](#home-partition)
-                - [Main users home directory](#main-users-home-directory)
-                - [Users scratch directory](#users-scratch-directory)
-        - [DATA Volume](#data-volume)
-            - [-](#--2)
-            - [Work directory](#work-directory)
-    - [Network Storage Server](#network-storage-server)
-        - [Cold Storage Room](#cold-storage-room)
-            - [-](#--3)
-            - [Backups](#backups-1)
-
-<!-- markdown-toc end -->
-
-
 # File System
 
 ## Admin File System
-
-
 
 ## Users File System
 
 Each user has three directories. No quotes are needed at the moment.
 
-#### User Home
+### User Home
 
 This directory should store permanent scripts and temporary user software. This directory has fast access. Raw data should not be kept here, This directory is placed in a small ssd unit.
 
 Quote: This directory has no limit yet but as a rule of thumb every user should occupy not more than 10Gb.
-
+Backedup: Yes
 
 ```
 /home/user
 ```
 
-#### Scratch
+### Scratch
 
 This directory should be used as a box to store temporary data files frequently read and written. It has fast access but it is placed in a small ssd unit. At the moment has no quotes. 
 
 Quote: This directory has no limit yet but as a rule of thumb every user should occupy not more than 50Gb (500Gb in the future).
+Backedup: No
 
 ```
 /home/scratch/user
 ```
 
-#### Work
+### Work
 
 This directory should be used as the main working directory. It has a slow access but not room limit. 
 
 Quote: This directory has no limit.
+Backedup: No
 
 ```
 /DATA/work/user
@@ -74,15 +43,37 @@ Quote: This directory has no limit.
 
 Three common directories are shared with different purpose: "Projects" and "ColdStorageRoom/archive", "ColdStorageRoom/backups"
 
-#### Projects
+### Projects
+
+This is a shared directory with the raw data available for every member of a
+project. Groups should probably be defined according to projects, not really sure
+about this.
 
 ```
 /Data/projects
 ```
 
-#### Archive
+### Archive
 
-#### Backups
+This directory storages the projects already finished. Raw data, scripts,
+documentation and papers should be included compressed to be kept archived.
+
+```
+/ColdStorageRoom/archive
+```
+
+### Backups
+
+Backups of files in the SSD volumes are automatically storage here. Every user
+should find here compressed files corresponding to its "home" in Ixtlilton and
+directories included in the backup list per user.
+
+```
+/ColdStorageRoom/backups
+```
+
+
+
 
 
 ---
@@ -169,7 +160,7 @@ A daemon can be initilize to monitor every now and then the status of the volume
 mdadm –monitor –mail=root@localhost –delay=1800 /dev/md2
 ```
 
-##### Projects directory
+#### Projects directory
 
 ```
 /DATA/projects
@@ -177,7 +168,7 @@ mdadm –monitor –mail=root@localhost –delay=1800 /dev/md2
 
 This is a shared directory with the raw data available for every member of a project. Groups should probably defined according to projects, not really sure about this.
 
-##### Work directory
+#### Work directory
 
 ```
 /DATA/work
@@ -189,6 +180,29 @@ This directory has work directory per user. The access is not so fast as scratch
 
 ### Cold Storage Room
 
-##### Projects
+```
+/ColdStorageRoom
+```
+
+##### Archive
+
+This directory storages the projects already finished. Raw data, scripts,
+documentation and papers should be included compressed to be kept archived.
+
+```
+/ColdStorageRoom/archive
+```
+
 
 ##### Backups
+
+Backups of files of the SSD volumes are automatically storage here. Every user
+should find here compressed files corresponding to its "home" in Ixtlilton and
+directories included in the backup list per user. In addition, a backup of the
+master and nodes system should also be kept here to make recovery processes
+faster.
+
+```
+/ColdStorageRoom/backups
+```
+
