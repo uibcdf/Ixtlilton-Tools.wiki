@@ -3,10 +3,11 @@
 User Ids must run from 2000 to 2999.
 This user id must apply for any system located not only in ixtlilton but in the UIBCDF.
 
-| Name    |   Id |
-| ---     |  --- |
-| liliana | 2000 |
-| diego   | 2001 |
+| Name    |   Id | Description                                                    |
+| ---     |  --- | ---                                                            |
+| UIBCDF  | 1000 | Generic lab username to run admind tasks, tests and benchmarks |
+| liliana | 2000 | Liliana                                                        |
+| diego   | 2001 | Diego                                                          |
 
 
 # Groups
