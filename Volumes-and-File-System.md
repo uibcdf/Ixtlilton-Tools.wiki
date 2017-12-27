@@ -1,3 +1,34 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [File System](#file-system)
+    - [Admin File System](#admin-file-system)
+    - [Users File System](#users-file-system)
+        - [-](#-)
+        - [Scratch](#scratch)
+        - [Work](#work)
+    - [Shared File System](#shared-file-system)
+        - [-](#--1)
+        - [Archive](#archive)
+        - [Backups](#backups)
+- [Volumes](#volumes)
+    - [Master Node](#master-node)
+        - [Root and Home Volume](#root-and-home-volume)
+            - [Root / Partition](#root--partition)
+            - [Home Partition](#home-partition)
+                - [Main users home directory](#main-users-home-directory)
+                - [Users scratch directory](#users-scratch-directory)
+        - [DATA Volume](#data-volume)
+            - [-](#--2)
+            - [Work directory](#work-directory)
+    - [Network Storage Server](#network-storage-server)
+        - [Cold Storage Room](#cold-storage-room)
+            - [-](#--3)
+            - [Backups](#backups-1)
+
+<!-- markdown-toc end -->
+
+
 # File System
 
 ## Admin File System
