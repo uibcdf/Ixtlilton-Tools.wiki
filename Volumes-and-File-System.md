@@ -1,1 +1,163 @@
-asdf
+# File System
+
+## Admin File System
+
+
+
+## Users File System
+
+Each user has three directories. No quotes are needed at the moment.
+
+#### User Home
+
+This directory should store permanent scripts and temporary user software. This directory has fast access. Raw data should not be kept here, This directory is placed in a small ssd unit.
+
+Quote: This directory has no limit yet but as a rule of thumb every user should occupy not more than 10Gb.
+
+
+```
+/home/user
+```
+
+#### Scratch
+
+This directory should be used as a box to store temporary data files frequently read and written. It has fast access but it is placed in a small ssd unit. At the moment has no quotes. 
+
+Quote: This directory has no limit yet but as a rule of thumb every user should occupy not more than 50Gb (500Gb in the future).
+
+```
+/home/scratch/user
+```
+
+#### Work
+
+This directory should be used as the main working directory. It has a slow access but not room limit. 
+
+Quote: This directory has no limit.
+
+```
+/DATA/work/user
+```
+
+## Shared File System
+
+Three common directories are shared with different purpose: "Projects" and "ColdStorageRoom/archive", "ColdStorageRoom/backups"
+
+#### Projects
+
+```
+/Data/projects
+```
+
+#### Archive
+
+#### Backups
+
+
+---
+
+
+# Volumes
+
+## Master Node
+
+### Root and Home Volume
+
+Principal SSD with three partitions: /, Swap memory and Home
+
+NAME   MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT\
+sda      8:0    0 223.6G  0 disk  \
+├─sda1   8:1    0   100G  0 part  /\
+├─sda2   8:2    0     8G  0 part  [SWAP]\
+└─sda3   8:3    0   115G  0 part  /home
+
+
+#### Root / Partition
+
+This partition has the main root directory with the software and system. It is 100 Gb big but it should occupy the whole volume once a new SSD is bought to host the Home partition.
+
+#### Home Partition
+
+This partition holds the main home directory of users. This should be a fast access directory to submitt jobs and run fast jobs and analysis. There are two main directories per user: a "home" and a "scratch" directory.
+
+> TODO: This partition should be in a 1 or 2 Tb SSD alone. This new SSD should host the users directory "home" and "scratch" without quotes at the beginning.
+
+##### Main users home directory
+
+```
+/home
+```
+
+Quotes are not needed yet. The principal "home" directory should be used to store scripts and small files (not raw data).
+
+##### Users scratch directory
+
+```
+/home/scratch
+```
+
+Quotes are not needed yet. The "scratch" directory should be fast access directory to store temporary data urged to be written and read frequently.
+
+
+### DATA Volume
+
+Raid 5 Volume with 4x 2.7 Tb hard drives. It results with a 8.2 Tb virtual volume:
+
+NAME   MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT
+sdb      8:16   0   2.7T  0 disk  \
+└─md0    9:0    0   8.2T  0 raid5 /DATA \
+sdc      8:32   0   2.7T  0 disk  \
+└─md0    9:0    0   8.2T  0 raid5 /DATA \
+sdd      8:48   0   2.7T  0 disk  \
+└─md0    9:0    0   8.2T  0 raid5 /DATA \
+sde      8:64   0   2.7T  0 disk  \
+└─md0    9:0    0   8.2T  0 raid5 /DATA 
+
+
+To check the sanity of the volume:
+
+```
+mdadm -D /dev/md0
+```
+
+Or checking the file:
+
+```
+less /proc/mdstat
+```
+
+The file `/etc/mdadm.conf` was written with the partitition details after the volume configuration. It was created this way:
+
+```
+mdadm --detail --scan >> /etc/mdadm.conf
+```
+
+A daemon can be initilize to monitor every now and then the status of the volume. Errors should be communicated by email:
+
+```
+mdadm –monitor –mail=root@localhost –delay=1800 /dev/md2
+```
+
+##### Projects directory
+
+```
+/DATA/projects
+```
+
+This is a shared directory with the raw data available for every member of a project. Groups should probably defined according to projects, not really sure about this.
+
+##### Work directory
+
+```
+/DATA/work
+```
+
+This directory has work directory per user. The access is not so fast as scratch so it should store the main work files not really urged of write/read speed. 
+
+## Network Storage Server
+
+### Cold Storage Room
+
+##### Projects
+
+##### Backups
