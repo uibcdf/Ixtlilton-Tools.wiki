@@ -44,6 +44,12 @@ TODO: this way to write color boxes does not work.
 
 Each user has three directories. No quotes are needed at the moment.
 
+| Directory          | Description                                                        | Space                | Backedup |
+| ---                | ---                                                                | ---                  | ---      |
+| /home/user         | Main home dir with scripts, software and light files (fast access) | No Limit Yet (~10Gb) | Yes      |
+| /home/scratch/user | Temporary data files frequently read and written (fast access)     | No Limit Yet (~50Gb) | No       |
+| /Data/work/user    | Main working dir (slow access)                                     | No Limit             | No       |
+
 ### User Home
 
 This directory should store permanent scripts and temporary user software. This directory has fast access. Raw data should not be kept here, This directory is placed in a small ssd unit.
