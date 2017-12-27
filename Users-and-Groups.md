@@ -17,6 +17,6 @@ Group Ids must run from 3000 to 3999.
 | Name     | Id                   | Description                                                                                                       |
 | ---      | ---                  | ---                                                                                                               |
 | projects | 3000                 | Any project located in /Data/projects without specific groupid                                                    |
-| projectI | 3000 + i (i=1,..499) | project I in /Data/projects with specific rights (e.g.: belonging to external user without access to any project) |
-| archive  | 3500                 |                                                                                                                   |
+| projectA | 3000 + i (i=1,..499) | project A in /Data/projects with specific rights (e.g.: belonging to external user without access to any project) |
+| archive  | 3500                 | Any project already stored in /ColdStorageRoom/archive                                                            |
 
