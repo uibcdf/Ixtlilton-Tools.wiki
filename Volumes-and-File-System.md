@@ -2,9 +2,17 @@
 
 ## Admin File System
 
-<div class="alert alert-success">
-Blah blah blah
-</div>
+<aside class="notice">
+You must replace `meowmeowmeow` with your personal API key.
+</aside>
+
+<aside class="warning">
+You must replace `meowmeowmeow` with your personal API key.
+</aside>
+
+<aside class="success">
+You must replace `meowmeowmeow` with your personal API key.
+</aside>
 
 ## Users File System
 
