@@ -69,7 +69,7 @@ Quote: This directory has no limit yet but as a rule of thumb every user should 
 Backedup: No
 
 ```
-/home/scratch/user
+/scratch/user
 ```
 
 ### Work

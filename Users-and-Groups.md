@@ -9,6 +9,32 @@ This user id must apply for any system located not only in ixtlilton but in the 
 | liliana | 2000 | Liliana                                                        |
 | diego   | 2001 | Diego                                                          |
 
+## UIBCDF User
+
+The user belongs to the groups: wheel, projects and archive.
+
+## New User
+
+### Internal
+
+A new user from the UIBCDF has to update the groups he/she belongs to: projects 
+
+'''
+usermod -aG projects username
+'''
+
+### With lab rights
+
+A new user from the UIBCDF with sudo rights should belong to the groups: wheel, projects and archive.
+
+'''
+usermod -aG projects username
+usermod -aG archive username
+'''
+
+### External
+
+A new external user does not belong to the group "projects" but to specific projects group defined ad hoc.
 
 # Groups
 
