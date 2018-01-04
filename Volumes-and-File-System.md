@@ -250,3 +250,62 @@ faster.
 /ColdStorageRoom/backups
 ```
 
+
+## Slave GPUs Nodes (Nodo01 and Nodo02)
+
+### LocalDATA Volume
+
+Raid 0 Volume with 2x 2.7 Tb hard drives. It results with a 5.5T Tb virtual volume:
+
+NAME   MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT
+sdb      8:16   0   2.7T  0 disk  
+└─md0    9:0    0   5.5T  0 raid0 /LocalDATA
+sdc      8:32   0   2.7T  0 disk  
+└─md0    9:0    0   5.5T  0 raid0 /LocalDATA
+
+### TempDATA Volume
+
+SSD 166 Gb partition dedicated to temporal fast read and write tasks.
+
+NAME   MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT
+└─sda5   8:5    0 166.6G  0 part  /TempDATA
+
+### NFS imported Volumes
+
+Volumes /opt, /home and /DATA are imported from the master node.
+
+'''
+home      --fstype=nfs,nfsvers=3,tcp,rsize=8192,wsize=8192,hard,intr,timeo=600,rw  172.17.253.253:/home
+opt      --fstype=nfs,nfsvers=3,tcp,rsize=8192,wsize=8192,hard,intr,timeo=600,rw  172.17.253.253:/opt
+DATA      --fstype=nfs,nfsvers=3,tcp,rsize=8192,wsize=8192,hard,intr,timeo=600,rw  172.17.253.253:/DATA
+'''
+
+The three of them are mounted on /NFS and linked to /home, /opt and /DATA.
+
+
+## Slave CPUs Nodes (Nodo03 y Nodo04)
+
+1 x 2.7 Tb hard drives.
+
+NAME   MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT
+sdb      8:0    0   2.7T  0 disk /LocalDATA
+
+### TempDATA Volume
+
+SSD 166 Gb partition dedicated to temporal fast read and write tasks.
+
+NAME   MAJ:MIN RM   SIZE RO TYPE  MOUNTPOINT
+└─sda5   8:5    0 166.6G  0 part  /TempDATA
+
+### NFS imported Volumes
+
+Volumes /opt, /home and /DATA are imported from the master node.
+
+'''
+home      --fstype=nfs,nfsvers=3,tcp,rsize=8192,wsize=8192,hard,intr,timeo=600,rw  172.17.253.253:/home
+opt      --fstype=nfs,nfsvers=3,tcp,rsize=8192,wsize=8192,hard,intr,timeo=600,rw  172.17.253.253:/opt
+DATA      --fstype=nfs,nfsvers=3,tcp,rsize=8192,wsize=8192,hard,intr,timeo=600,rw  172.17.253.253:/DATA
+'''
+
+The three of them are mounted on /NFS and linked to /home, /opt and /DATA.
+
