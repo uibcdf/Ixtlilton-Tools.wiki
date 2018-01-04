@@ -220,9 +220,34 @@ This is a shared directory with the raw data available for every member of a pro
 
 This directory has work directory per user. The access is not so fast as scratch so it should store the main work files not really urged of write/read speed. 
 
-## Network Storage Server
+## Storage Node
+
+At the moment the storage node is a NAS. This NAS is now located with with the ip 192.168.0.203.
+A raid 5 with 4 x 4Tb Hard Drives makes a volume of 11.89 Tb.
+
+Two directories are defined in its single volume Volume_1 to be NFS shared:
+
+```
+nfs://192.168.0.203/nfs/archive
+nfs://192.168.0.203/nfs/backups
+```
+
+Administration with a browser is possible with:
+
+|                 |           |
+| Device username | uibcdf    |
+| Password        | adm1n4147 |
+
+Remote ssh conection is also available with:
+
+|          |           |
+| User     | root      |
+| Password | adm1n4147 |
+
 
 ### Cold Storage Room
+
+In the master node the following directory hosts both mount points for "archive" and "backups".
 
 ```
 /ColdStorageRoom
