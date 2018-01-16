@@ -1,6 +1,8 @@
 Sources: 
-https://slurm.schedmd.com/quickstart_admin.html
-https://www.slothparadise.com/how-to-install-slurm-on-centos-7-cluster/
+https://slurm.schedmd.com/quickstart_admin.html \
+https://www.slothparadise.com/how-to-install-slurm-on-centos-7-cluster/ \
+https://bitsanddragons.wordpress.com/2016/08/22/slurm-on-centos-7/ \
+http://sysadm.mielnet.pl/building-and-installing-rpm-slurm-on-centos-7/
 
 - Clocks synchronized across the cluster (Not well solved. Ask Damián)
 
@@ -245,4 +247,28 @@ On the master:
 systemctl enable slurmctld.service
 systemctl start slurmctld.service
 systemctl status slurmctld.service
+```
+
+# Using Slurm
+
+Diplaying compute nodes:
+```
+scontrol show nodes
+``` 
+
+To display the job queue:
+```
+scontrol show jobs
+```
+
+```
+scontrol show daemons
+salloc
+sinfo
+squeue
+smap
+sview
+scontrol show config
+sstat
+sreport
 ```
