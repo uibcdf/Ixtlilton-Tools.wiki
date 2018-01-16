@@ -47,8 +47,8 @@ Each user has three directories. No quotes are needed at the moment.
 | Directory          | Description                                                        | Space                | Backedup |
 | ---                | ---                                                                | ---                  | ---      |
 | /home/user         | Main home dir with scripts, software and light files (fast access) | No Limit Yet (~10Gb) | Yes      |
-| /home/scratch/user | Temporary data files frequently read and written (fast access)     | No Limit Yet (~50Gb) | No       |
-| /Data/work/user    | Main working dir (slow access)                                     | No Limit             | No       |
+| /scratch/user | Temporary data files frequently read and written (fast access)     | No Limit Yet (~50Gb) | No       |
+| /work/user    | Main working dir (slow access)                                     | No Limit             | No       |
 
 ### User Home
 
