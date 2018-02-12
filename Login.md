@@ -21,13 +21,14 @@ After which you either reboot or Ctrl-Alt-F1, login, and 'sudo service lightdm r
 
 ## Login via ssh without password
 
-# From workstations to ixtlilton and return
+At the workstation with your user:
 
 ```
-# at the workstation with empty passphrase
 ssh-keygen -t rsa
-ssh-copy-id -i ~/.ssh/id_rsa.pub ixtlilton
+ssh-copy-id -i ~/.ssh/id_rsa.pub ixtlilton 
+# With empty passphrase
 ```
+At Ixtlilton with your user:
 ```
 # at ixtlilton
 ssh-copy-id -i ~/.ssh/id_rsa.pub nauta
