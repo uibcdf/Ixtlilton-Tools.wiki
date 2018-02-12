@@ -28,8 +28,9 @@ ssh-keygen -t rsa
 ssh-copy-id -i ~/.ssh/id_rsa.pub ixtlilton 
 # With empty passphrase
 ```
+
 At Ixtlilton with your user:
+
 ```
-# at ixtlilton
 ssh-copy-id -i ~/.ssh/id_rsa.pub nauta
 ```
