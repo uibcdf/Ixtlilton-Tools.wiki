@@ -46,3 +46,18 @@ conda install -c conda-forge nb_anacondacloud
 
 ## MDLab2
 
+# JupyterLab
+
+http://192.168.0.100:443/lab
+
+http://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html
+http://jupyterlab.readthedocs.io/en/stable/user/jupyterhub.html
+
+```
+conda update -y --all
+conda install -c conda-forge jupyterlab
+jupyter labextension install @jupyterlab/hub-extension
+jupyter labextension install jupyterlab_bokeh
+jupyter labextension install @jupyterlab/google-drive
+jupyter labextension install @jupyterlab/github
+```
