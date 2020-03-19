@@ -119,6 +119,10 @@ En la próxima compra esto quedará para uso de backups de usuarios (nauta y spi
 uibcdf
 adm1n4147
 
+para ssh:
+ssh sshd@192.168.0.203
+adm1n4147
+
 ### Nodo Master
 
  193.168.0.100           Ixtlilton
